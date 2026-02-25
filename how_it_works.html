@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Global Ore Exchange</title>
+
+    <style>
+        /* =============================
+   OLD MONEY AESTHETIC – PAGE SECTIONS
+   Refined • Vintage • Editorial Luxury
+   ============================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Playfair Display', 'Cormorant Garamond', serif;
+}
+
+body{
+    background-color:#F4F1EA; /* warm ivory */
+    color:#3D3328; /* deep brown */
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    background:rgba(250,247,241,0.85);
+    backdrop-filter: blur(6px);
+    color:#3D3328;
+    border-bottom:1px solid rgba(75,60,41,0.25);
+}
+
+nav a{
+    margin:0 18px;
+    color:#6B5C4A;
+    text-decoration:none;
+    font-size:17px;
+    transition:0.3s ease;
+}
+
+nav a:hover{
+    color:#8A7248; /* muted gold */
+}
+
+/* =============================
+   HERO SECTION
+   ============================= */
+.hero{
+    height:65vh;
+    background-image:url("how-it-work.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    color:white;
+    border-bottom:1px solid rgba(75,60,41,0.25);
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.50);
+    backdrop-filter:brightness(0.7);
+}
+
+.hero *{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:58px;
+    margin-bottom:14px;
+    text-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.hero-buttons{
+    margin-top:24px;
+}
+
+.hero-buttons button{
+    padding:12px 34px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    background:#EDE6D7;
+    cursor:pointer;
+    font-weight:700;
+    font-size:16px;
+    color:#3D3328;
+    transition:0.3s ease;
+    border:1px solid rgba(75,60,41,0.35);
+}
+
+.hero-buttons button:hover{
+    background:#D7CBB6;
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(0,0,0,0.18);
+}
+
+/* =============================
+   CONTENT SECTIONS
+   ============================= */
+.section{
+    padding:48px;
+    background:rgba(250,247,241,0.92);
+    margin:40px auto;
+    width:80%;
+    border-radius:14px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.12);
+    position:relative;
+    scroll-margin-top:100px;
+    border:1px solid rgba(75,60,41,0.25);
+}
+
+#buyer{
+    background-image:url("buyer.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:white;
+}
+
+#seller{
+    background-image:url("seller.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:white;
+}
+
+.section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    border-radius:14px;
+    backdrop-filter:brightness(0.75);
+}
+
+.section *{
+    position:relative;
+    z-index:2;
+}
+
+.section.highlight{
+    border:2px solid #A3875A; /* antique gold */
+    box-shadow:0 0 18px rgba(163,135,90,0.4);
+    transition:0.4s;
+}
+
+h2{
+    margin-bottom:18px;
+    font-size:32px;
+    color:white;
+    font-weight:700;
+    text-shadow:0 3px 10px rgba(0,0,0,0.4);
+}
+
+ol{
+    margin-left:25px;
+    line-height:1.75;
+    color:white;
+    font-size:18px;
+}
+
+/* =============================
+   FOOTER
+   ============================= */
+footer{
+    text-align:center;
+    padding:26px;
+    background:#EFE9DF;
+    color:#3D3328;
+    margin-top:50px;
+    border-top:1px solid rgba(75,60,41,0.25);
+    font-family:var(--font-serif);
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">E Global Ore Exchange</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="how_it_works.html" class="active">How It Works</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>How It Works</h1>
+    <p>Learn how to safely buy and sell minerals through a verified global marketplace</p>
+
+    <div class="hero-buttons">
+        <button onclick="navigateTo('buyer')">Buyer Guide</button>
+        <button onclick="navigateTo('seller')">Seller Guide</button>
+    </div>
+</section>
+
+<section id="buyer" class="section">
+    <h2>Buyer Process</h2>
+    <ol>
+        <li><b>Create an account</b> and complete identity verification (KYC) to comply with trade regulations.</li>
+        <li><b>Search for ores</b> using filters such as mineral type, grade, origin, and quantity.</li>
+        <li><b>Review documentation</b> including chemical analysis, certification, and logistics availability.</li>
+        <li><b>Place bids</b> in real-time auctions with transparent pricing.</li>
+        <li><b>Secure payment</b> through escrow to protect both parties.</li>
+        <li><b>Arrange logistics</b> with verified transport partners and receive shipping documents:
+            <ul>
+                <li>Bill of Lading</li>
+                <li>Certificate of Origin</li>
+                <li>Inspection Report (SGS / Intertek)</li>
+            </ul>
+        </li>
+        <li><b>Receive material</b> and confirm quality upon delivery.</li>
+        <li><b>Dispute resolution</b> support available if product does not match specification.</li>
+    </ol>
+</section>
+
+<section id="seller" class="section">
+    <h2>Seller Process</h2>
+    <ol>
+        <li><b>Register as a seller</b> and submit business verification documents.</li>
+        <li><b>List your ore</b> including:
+            <ul>
+                <li>Ore type and grade (Fe%, Cu%, Au g/t, etc.)</li>
+                <li>Quantity and packaging</li>
+                <li>Location and loading port</li>
+                <li>Assay certificate (SGS/ Bureau Veritas)</li>
+            </ul>
+        </li>
+        <li><b>Set auction terms</b> such as starting price, minimum increment, and duration.</li>
+        <li><b>Respond to buyer questions</b> and provide additional documentation if needed.</li>
+        <li><b>Finalize sale</b> once auction ends and buyer pays through escrow.</li>
+        <li><b>Ship material</b> through trusted logistics providers and upload:
+            <ul>
+                <li>Bill of Lading</li>
+                <li>Export License</li>
+                <li>Insurance documents</li>
+            </ul>
+        </li>
+        <li><b>Receive payment</b> upon delivery confirmation.</li>
+    </ol>
+</section>
+
+<footer>
+    <p>© 2025 Global Ore Exchange. All rights reserved.</p>
+</footer>
+
+<script>
+function navigateTo(section){
+    const target = document.getElementById(section);
+
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.classList.remove('highlight');
+    });
+
+    target.classList.add('highlight');
+
+    target.scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>

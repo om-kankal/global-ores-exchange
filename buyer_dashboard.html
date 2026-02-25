@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard - Global Ore Exchange</title>
+    <style>
+        /* =============================
+   OLD MONEY AESTHETIC — ADMIN DASHBOARD / OVERVIEW
+   Classic • Luxurious • Parchment • Gold Accents
+   ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    background: linear-gradient(180deg, #F4F1EA, #EFE9DF);
+    color: #3D3328;
+}
+
+/* =============================
+   HEADER
+   ============================= */
+header {
+    background: rgba(250,247,241,0.85);
+    color: #3D3328;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(75,60,41,0.25);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    backdrop-filter: blur(6px);
+}
+
+header h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.back-home-btn {
+    background: #A3875A;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: 1px solid rgba(75,60,41,0.25);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.back-home-btn:hover {
+    background: #8A7248;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(163,135,90,0.35);
+}
+
+#logoutBtn {
+    background: #A65A4C;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+#logoutBtn:hover {
+    background: #8E4B3F;
+    transform: translateY(-2px);
+}
+
+/* =============================
+   CONTAINER & HEADER BLOCK
+   ============================= */
+.container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dashboard-header {
+    background: #FAF7F1;
+    padding: 34px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    border: 1px solid rgba(75,60,41,0.25);
+    margin-bottom: 34px;
+}
+
+.dashboard-header h2 {
+    margin-bottom: 10px;
+    color: #3D3328;
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    color: #6B5C4A;
+    font-size: 16px;
+}
+
+/* =============================
+   STAT CARDS
+   ============================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin-bottom: 34px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #B79A68, #A3875A);
+    color: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.stat-card .number {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+/* =============================
+   FILTER BAR
+   ============================= */
+.filters {
+    background: #FAF7F1;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    border: 1px solid rgba(75,60,41,0.25);
+    margin-bottom: 34px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filters input,
+.filters select {
+    padding: 12px 16px;
+    border: 1px solid rgba(75,60,41,0.25);
+    border-radius: 10px;
+    background: #F9F5ED;
+    font-size: 15px;
+    min-width: 200px;
+    flex: 1;
+}
+
+.filters button {
+    padding: 12px 26px;
+    background: #A3875A;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.filters button:hover {
+    background: #8A7248;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(163,135,90,0.35);
+}
+
+/* =============================
+   AUCTION CARD GRID
+   ============================= */
+.auctions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+.auction-card {
+    background: #FAF7F1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid rgba(75,60,41,0.25);
+}
+
+.auction-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+}
+
+.auction-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: linear-gradient(180deg,#E8E2D8,#FAF7F1);
+    filter: contrast(1.05) saturate(0.85) brightness(0.97);
+    transition: 0.35s ease;
+}
+.auction-image:hover {
+    filter: contrast(1.12) saturate(0.9);
+    transform: scale(1.02);
+}
+
+.auction-info {
+    padding: 18px;
+}
+
+.auction-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #3D3328;
+}
+
+.auction-category {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(163,135,90,0.25);
+    color: #8A7248;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.auction-price {
+    font-size: 26px;
+    font-weight: 800;
+    color: #A3875A;
+    margin-bottom: 10px;
+}
+
+.auction-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #6B5C4A;
+    font-size: 14px;
+}
+
+.auction-timer {
+    font-weight: 700;
+    color: #8A7248;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.status-active { background:#6A8F62; color:white }
+.status-pending{ background:#A65A4C; color:white }
+.status-ended  { background:#6B5C4A; color:white }
+
+/* =============================
+   EMPTY STATES / LOADING
+   ============================= */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #6B5C4A;
+}
+
+.empty-state h
+    </style>
+</head>
+<body>
+    <header>
+        <h1> Buyer Dashboard</h1>
+        <div class="header-actions">
+            <button class="back-home-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h2>Welcome, <span id="buyerName">Buyer</span>!</h2>
+            <p>Browse all available auctions and place your bids in real-time</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Active Auctions</h3>
+                <div class="number" id="activeCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Auctions</h3>
+                <div class="number" id="totalCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Your Participation</h3>
+                <div class="number" id="participationCount">0</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search auctions...">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Copper">Copper</option>
+                <option value="Iron">Iron</option>
+                <option value="Gold">Gold</option>
+                <option value="Silver">Silver</option>
+                <option value="Bauxite">Bauxite</option>
+                <option value="Zinc">Zinc</option>
+            </select>
+            <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="active">Active Only</option>
+                <option value="pending">Pending</option>
+                <option value="ended">Ended</option>
+            </select>
+            <button id="applyFilters">Apply Filters</button>
+            <button id="resetFilters" style="background:#64748b;">Reset</button>
+        </div>
+
+        <!-- Auctions Grid -->
+        <div id="auctionsContainer" class="auctions-grid">
+            <div class="loading">
+                <h3>Loading auctions...</h3>
+                <p>Please wait while we fetch available auctions</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:5000";
+        const buyerEmail = localStorage.getItem('userEmail');
+        const buyerName = localStorage.getItem('userName') || buyerEmail || 'Buyer';
+
+        // Check if logged in
+        if (!buyerEmail) {
+            alert('Please login as a buyer to access this page');
+            window.location.href = 'index.html';
+        }
+
+        document.getElementById('buyerName').textContent = buyerName;
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userType');
+            localStorage.removeItem('userName');
+            window.location.href = 'index.html';
+        });
+
+        // Load all auctions
+        let allAuctions = [];
+
+        async function loadAuctions() {
+            try {
+                const res = await fetch(`${API_BASE}/api/all_auctions`);
+                const data = await res.json();
+                
+                if (data.status === 'success') {
+                    allAuctions = data.auctions;
+                    updateStats();
+                    displayAuctions(allAuctions);
+                } else {
+                    document.getElementById('auctionsContainer').innerHTML = `
+                        <div class="empty-state">
+                            <h3>No auctions available</h3>
+                            <p>Check back later for new listings</p>
+                        </div>`;
+                }
+            } catch (err) {
+                console.error('Error loading auctions:', err);
+                document.getElementById('auctionsContainer').innerHTML = `
+                    <div class="empty-state">
+                        <h3>Error loading auctions</h3>
+                        <p>Please refresh the page</p>
+                    </div>`;
+            }
+        }
+
+        function updateStats() {
+            const active = allAuctions.filter(a => a.status === 'active').length;
+            const total = allAuctions.length;
+            
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('participationCount').textContent = '0'; // Can be enhanced later
+        }
+
+        function displayAuctions(auctions) {
+            const container = document.getElementById('auctionsContainer');
+            
+            if (auctions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No auctions found</h3>
+                        <p>Try adjusting your filters</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            auctions.forEach(auction => {
+                const card = createAuctionCard(auction);
+                container.appendChild(card);
+            });
+        }
+
+        function createAuctionCard(auction) {
+            const card = document.createElement('div');
+            card.className = 'auction-card';
+            card.onclick = () => goToAuction(auction.auction_id);
+
+            const imgSrc = auction.image_path ? 
+                `${API_BASE}/uploads/${encodeURIComponent(auction.image_path)}` : 
+                'images/placeholder.png';
+
+            const price = auction.current_price || auction.starting_price || 0;
+            const status = auction.status || 'pending';
+            const statusClass = `status-${status}`;
+            
+            let timeInfo = '';
+            if (status === 'active' && auction.end_date) {
+                const endDate = new Date(auction.end_date);
+                timeInfo = formatTimeLeft(endDate);
+            } else if (status === 'pending') {
+                timeInfo = 'Not started';
+            } else {
+                timeInfo = 'Ended';
+            }
+
+            card.innerHTML = `
+                <img src="${imgSrc}" alt="${escapeHtml(auction.title)}" class="auction-image" 
+                     onerror="this.src='images/placeholder.png'">
+                <div class="auction-info">
+                    <div class="auction-title">${escapeHtml(auction.title)}</div>
+                    <span class="auction-category">${escapeHtml(auction.category || 'General')}</span>
+                    <span class="status-badge ${statusClass}">${status}</span>
+                    <div class="auction-price">₹${Number(price).toLocaleString()}</div>
+                    <div class="auction-meta">
+                        <span> ${timeInfo}</span>
+                        <span> ${escapeHtml(auction.seller_email || 'Unknown')}</span>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function goToAuction(auctionId) {
+            window.location.href = `auction.html?auction_id=${auctionId}`;
+        }
+
+        function formatTimeLeft(endDate) {
+            const now = new Date();
+            const diff = endDate - now;
+
+            if (diff <= 0) return 'Ended';
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            if (hours > 0) return `${hours}h ${minutes}m left`;
+            return `${minutes}m left`;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Filters
+        document.getElementById('applyFilters').addEventListener('click', applyFilters);
+        document.getElementById('resetFilters').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            displayAuctions(allAuctions);
+        });
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const status = document.getElementById('statusFilter').value;
+
+            let filtered = allAuctions;
+
+            if (searchTerm) {
+                filtered = filtered.filter(a => 
+                    a.title.toLowerCase().includes(searchTerm) ||
+                    (a.description && a.description.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            if (category) {
+                filtered = filtered.filter(a => a.category === category);
+            }
+
+            if (status) {
+                filtered = filtered.filter(a => a.status === status);
+            }
+
+            displayAuctions(filtered);
+        }
+
+        // Initial load
+        loadAuctions();
+
+        // Refresh every 30 seconds
+        setInterval(loadAuctions, 30000);
+    </script>
+</body>
+</html>

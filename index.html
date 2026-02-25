@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Ore Exchange</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+/* Elegant image styling for a luxury aesthetic */
+img {
+border-radius: 10px;
+border: 1px solid var(--border);
+box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+transition: all 0.35s ease;
+filter: contrast(1.05) saturate(0.85) brightness(0.98);
+}
+
+
+/* Slight sepia tone for vintage elegance */
+img.oldmoney-tone {
+filter: sepia(12%) contrast(1.05) saturate(0.8) brightness(0.97);
+}
+
+
+/* Hover effect — subtle lift + clarity */
+img:hover {
+transform: translateY(-4px) scale(1.01);
+box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+filter: contrast(1.08) saturate(0.9);
+}
+
+
+/* Ornamental thin gold frame option */
+.img-frame {
+padding: 6px;
+background: var(--card);
+border: 2px solid var(--gold);
+border-radius: 12px;
+display: inline-block;
+box-shadow: 0 10px 22px rgba(165, 136, 94, 0.18);
+}
+.search-results {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+}
+
+/* Header */
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.results-header h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #5A4B35; /* muted vintage brown */
+    font-family: "Playfair Display", serif;
+    letter-spacing: 0.5px;
+}
+
+.back-btn {
+    padding: 10px 22px;
+    background: #F5F1E8; /* soft ivory */
+    border: 1px solid rgba(90, 75, 53, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    transition: all 0.3s ease;
+    color: #5A4B35;
+}
+
+.back-btn:hover {
+    background: #ECE4D6;
+    transform: translateY(-2px);
+}
+
+/* Auction Grid */
+.auction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+}
+
+.auction-item {
+    background: #FAF7F1; /* luxe parchment tone */
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid rgba(90, 75, 53, 0.20);
+}
+
+.auction-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.15);
+}
+
+.auction-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: linear-gradient(180deg, #E8E2D8, #FDFBF7);
+}
+
+/* Details */
+.auction-details {
+    padding: 20px;
+}
+
+.auction-title {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: "Playfair Display", serif;
+    color: #3C2F23;
+    margin-bottom: 10px;
+}
+
+.auction-category {
+    display: inline-block;
+    padding: 5px 14px;
+    background: rgba(142, 120, 87, 0.18);
+    color: #6E5A3C;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    margin-bottom: 14px;
+}
+
+.auction-price {
+    font-size: 26px;
+    font-weight: 800;
+    font-family: "Playfair Display", serif;
+    color: #A67C52; /* antique gold */
+    margin-bottom: 10px;
+}
+
+.auction-timer {
+    font-size: 15px;
+    color: #7C6B54;
+    font-family: "Inter", sans-serif;
+}
+
+/* No Results */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7A6A57;
+    font-family: "Inter", sans-serif;
+}
+
+.no-results h3 {
+    font-size: 26px;
+    font-family: "Playfair Display", serif;
+    margin-bottom: 14px;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: #A67C52;
+    font-size: 20px;
+    font-family: "Inter", sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .auction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">E Global Ore Exchange</div>
+    <nav>
+        <a href="#live-auctions" onclick="event.preventDefault(); showLiveAuctions()">Live Auctions</a>
+        <a href="#categories" onclick="event.preventDefault(); scrollToCategories()">Categories</a>
+        <a href="how_it_works.html">How It Works</a>
+    </nav>
+    <div class="auth-buttons" id="auth-area">
+        <button class="signin" id="signinBtn">Sign In</button>
+        <button class="register" id="registerBtn">Register</button>
+    </div>
+    <button id="signoutBtn" style="display:none;">Sign Out</button>
+</header>
+
+<!-- Home Section -->
+<div id="home-section">
+    <section class="hero">
+        <h1>Global Ore Exchange</h1>
+        <p>Trade minerals worldwide with live auctions, secure transactions, and real-time bidding</p>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for copper, iron, gold...">
+            <button class="search-btn" id="searchBtn">Search</button>
+        </div>
+
+        <p class="active-count" id="activeCount">Loading active auctions...</p>
+
+        <div class="hero-buttons">
+            <button class="seller-btn" id="becomeSeller">Become a Seller</button>
+            <button class="how-btn" onclick="window.location.href='how_it_works.html'">How It Works</button>
+        </div>
+    </section>
+
+    <section class="category-section" id="categories">
+        <h1>Browse by Category</h1>
+        <p>Explore our diverse selection of minerals and ores from verified sellers worldwide</p>
+
+       <div class="category-card" data-category="Copper" onclick="searchByCategory('Copper')">
+            <img src="images/copper.png" alt="Copper" onerror="this.src='images/placeholder.png'">
+            <h2>Copper</h2>
+            <p id="copper-count">Loading...</p>
+        </div>
+        <div class="category-card" data-category="Iron" onclick="searchByCategory('Iron')">
+            <img src="images/iron.png" alt="Iron" onerror="this.src='images/placeholder.png'">
+            <h2>Iron</h2>
+            <p id="iron-count">Loading...</p>
+        </div>
+        <div class="category-card" data-category="Zinc" onclick="searchByCategory('Zinc')">
+            <img src="images/zinc.png" alt="Zinc" onerror="this.src='images/placeholder.png'">
+            <h2>Zinc</h2>
+            <p id="zinc-count">Loading...</p>
+        </div>
+        <div class="category-card" data-category="Bauxite" onclick="searchByCategory('Bauxite')">
+            <img src="images/bauxite.png" alt="Bauxite" onerror="this.src='images/placeholder.png'">
+            <h2>Bauxite</h2>
+            <p id="bauxite-count">Loading...</p>
+        </div>
+        <div class="category-card" data-category="Gold" onclick="searchByCategory('Gold')">
+            <img src="images/gold.png" alt="Gold" onerror="this.src='images/placeholder.png'">
+            <h2>Gold</h2>
+            <p id="gold-count">Loading...</p>
+        </div>
+        <div class="category-card" data-category="Silver" onclick="searchByCategory('Silver')">
+            <img src="images/silver.png" alt="Silver" onerror="this.src='images/placeholder.png'">
+            <h2>Silver</h2>
+            <p id="silver-count">Loading...</p>
+        </div>
+        </div>
+    </section>
+
+    <section class="how">
+        <h1>How It Works</h1>
+        <div class="steps">
+            <div class="step">
+                <h2>1</h2>
+                <h3>Register</h3>
+                <p>Create your account as a buyer or seller. Sellers undergo verification for marketplace trust.</p>
+            </div>
+            <div class="step">
+                <h2>2</h2>
+                <h3>Browse & Discover</h3>
+                <p>Search through live auctions by ore type, quantity, location, and more. Set alerts for your interests.</p>
+            </div>
+            <div class="step">
+                <h2>3</h2>
+                <h3>Place Bids</h3>
+                <p>Participate in real-time auctions with live bid updates. Track your position and adjust your strategy.</p>
+            </div>
+            <div class="step">
+                <h2>4</h2>
+                <h3>Complete Transaction</h3>
+                <p>Win the auction and complete secure payment. Coordinate delivery with the verified seller.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+<section class="search-results" id="searchResults">
+    <div class="results-header">
+        <h2 id="resultsTitle">Search Results</h2>
+        <button class="back-btn" onclick="showHome()">← Back to Home</button>
+    </div>
+    <div id="resultsContainer" class="auction-grid">
+    </div>
+</section>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <h2>Register</h2>
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <label for="regType">Select User Type:</label>
+        <select id="regType">
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+        </select>
+        <button id="registerSubmit">Register</button>
+        <button class="close">Close</button>
+    </div>
+</div>
+
+<!-- SIGN IN MODAL -->
+<div class="modal" id="signinModal">
+    <div class="modal-content">
+        <h2>Sign In</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <label for="loginType">Select User Type:</label>
+        <input type="radio" name="loginUserType" value="buyer" id="buyerRadio" checked>
+        <label for="buyerRadio">Buyer</label>
+        <input type="radio" name="loginUserType" value="seller" id="sellerRadio">
+        <label for="sellerRadio">Seller</label>
+        <button id="loginSubmit">Sign In</button>
+        <button class="close">Close</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Global Ore Exchange. All rights reserved.</p>
+</footer>
+
+<script src="script.js" defer></script>
+<script>
+    const API_BASE = "http://127.0.0.1:5000";
+    
+    // Show/hide sections
+    function showHome() {
+        document.getElementById('home-section').style.display = 'block';
+        document.getElementById('searchResults').classList.remove('active');
+        loadActiveCount();
+    }
+    
+    function showResults() {
+        document.getElementById('home-section').style.display = 'none';
+        document.getElementById('searchResults').classList.add('active');
+    }
+    
+    // Load active auction count
+    async function loadActiveCount() {
+  try {
+    const res = await fetch(`${API_BASE}/api/active_auctions`);
+    const data = await res.json();
+    if (data.status === 'success') {
+      // Ensure active count is based on status === 'active'
+      const activeAuctions = (data.auctions || []).filter(a => a && a.title);
+const count = activeAuctions.length;
+document.getElementById('activeCount').textContent =
+  `${count} active auction${count !== 1 ? 's' : ''} happening now!`;
+
+
+      const categories = ['Copper', 'Iron', 'Gold', 'Silver', 'Bauxite', 'Zinc'];
+      categories.forEach(cat => {
+        const catCount = activeAuctions.filter(a => a.category === cat).length;
+        const elem = document.getElementById(`${cat.toLowerCase()}-count`);
+        if (elem) elem.textContent = `${catCount} active auction${catCount !== 1 ? 's' : ''}`;
+      });
+    } else {
+      document.getElementById('activeCount').textContent = 'Active auctions available';
+    }
+  } catch (err) {
+    console.error('Error loading active count:', err);
+    document.getElementById('activeCount').textContent = 'Active auctions available';
+  }
+}
+
+    // Search auctions
+    async function searchAuctions(query = '', category = '') {
+    showResults();
+    const container = document.getElementById('resultsContainer');
+    const title = document.getElementById('resultsTitle');
+    
+    container.innerHTML = '<div class="loading">Searching for auctions...</div>';
+    
+    if (category) {
+        title.textContent = `${category} Auctions`;
+    } else if (query) {
+        title.textContent = `Search Results for "${query}"`;
+    } else {
+        title.textContent = 'All Active Auctions';
+    }
+    
+    try {
+        let url = `${API_BASE}/search_auctions?`;
+        if (query) url += `q=${encodeURIComponent(query)}&`;
+        if (category) url += `category=${encodeURIComponent(category)}`;
+        
+        const res = await fetch(url);
+        const data = await res.json();
+        
+        if (data.status === 'success' && data.auctions.length > 0) {
+            // Filter out ended auctions - only show active
+            const activeAuctions = data.auctions.filter(a => a.status === 'active');
+            
+            if (activeAuctions.length > 0) {
+                container.innerHTML = '';
+                activeAuctions.forEach(auction => {
+                    const card = createAuctionCard(auction);
+                    container.appendChild(card);
+                });
+            } else {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <h3>No active auctions found</h3>
+                        <p>Try searching for different terms or check back later.</p>
+                    </div>`;
+            }
+        } else {
+            container.innerHTML = `
+                <div class="no-results">
+                    <h3>No auctions found</h3>
+                    <p>Try searching for different terms or browse all active auctions.</p>
+                    <button class="back-btn" onclick="searchAuctions()" style="margin-top:20px">
+                        View All Active Auctions
+                    </button>
+                </div>`;
+        }
+    } catch (err) {
+        console.error('Search error:', err);
+        container.innerHTML = `
+            <div class="no-results">
+                <h3>Error loading auctions</h3>
+                <p>Please try again later.</p>
+            </div>`;
+    }
+}
+    
+    // Create auction card
+    function createAuctionCard(auction) {
+        const card = document.createElement('div');
+        card.className = 'auction-item';
+        card.onclick = () => goToAuction(auction.auction_id);
+        
+        const imgSrc = auction.image_path ? 
+            `${API_BASE}/uploads/${encodeURIComponent(auction.image_path)}` : 
+            'images/placeholder.png';
+        
+        const price = auction.current_price || auction.starting_price || 0;
+        const endDate = auction.end_date_ms ? new Date(auction.end_date_ms) : null;
+        const timeLeft = endDate ? formatTimeLeft(endDate) : 'Time TBD';
+        
+        card.innerHTML = `
+            <img src="${imgSrc}" alt="${auction.title}" class="auction-image" 
+                 onerror="this.src='images/placeholder.png'">
+            <div class="auction-details">
+                <div class="auction-title">${escapeHtml(auction.title)}</div>
+                <span class="auction-category">${escapeHtml(auction.category || 'General')}</span>
+                <div class="auction-price">₹${Number(price).toLocaleString()}</div>
+                <div class="auction-timer"> ${timeLeft}</div>
+            </div>
+        `;
+        
+        return card;
+    }
+    
+    // Navigate to auction page
+    function goToAuction(auctionId) {
+        window.location.href = `auction.html?auction_id=${auctionId}`;
+    }
+    
+    // Format time left
+    function formatTimeLeft(endDate) {
+        const now = new Date();
+        const diff = endDate - now;
+        
+        if (diff <= 0) return 'Ended';
+        
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        
+        if (hours > 0) return `${hours}h ${minutes}m left`;
+        return `${minutes}m left`;
+    }
+    
+    // Escape HTML
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+    
+    // Search by category
+    function searchByCategory(category) {
+        searchAuctions('', category);
+    }
+    
+    // Event listeners
+    document.getElementById('searchBtn').addEventListener('click', () => {
+        const query = document.getElementById('searchInput').value.trim();
+        searchAuctions(query);
+    });
+    
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const query = document.getElementById('searchInput').value.trim();
+            searchAuctions(query);
+        }
+    });
+    
+    // Initial load
+    document.addEventListener('DOMContentLoaded', () => {
+        loadActiveCount();
+        // Refresh count every 30 seconds
+        setInterval(loadActiveCount, 30000);
+    });
+
+
+    // Show live auctions
+function showLiveAuctions() {
+    searchAuctions(); // Shows all active auctions
+}
+
+// Scroll to categories
+function scrollToCategories() {
+    document.getElementById('categories').scrollIntoView({ behavior: 'smooth' });
+}
+
+
+
+
+</script>
+</body>
+</html>

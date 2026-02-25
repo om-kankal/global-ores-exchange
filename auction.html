@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Auction - Global Ore Exchange</title>
+
+  <style>
+    /* =============================
+   OLD MONEY AESTHETIC — LIVE AUCTION PAGE
+   Luxurious • Classic • Refined • Editorial
+   ============================= */
+
+:root{
+  --bg: #F4F1EA;          /* Ivory */
+  --card: #FAF7F1;        /* Parchment */
+  --muted: #6B5C4A;       /* Muted warm brown */
+  --brand: #8A7248;       /* Antique Gold-Brown */
+  --accent: #A3875A;      /* Gold Accent */
+  --shadow: 0 8px 22px rgba(44,36,26,0.12);
+  --soft-border: rgba(75,60,41,0.25);
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  font-family:'Playfair Display','Cormorant Garamond',serif;
+  background:linear-gradient(180deg,#F4F1EA,#EFE9DF);
+  color:#3D3328;
+}
+
+/* =============================
+   HEADER
+   ============================= */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 40px;
+  background:rgba(250,247,241,0.85);
+  backdrop-filter:blur(10px);
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  border-bottom:1px solid var(--soft-border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-weight:800;
+  font-size:20px;
+  color:var(--brand);
+  letter-spacing:0.5px;
+}
+
+nav{display:flex;gap:26px}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+nav a:hover{color:var(--accent)}
+
+.header-actions{display:flex;gap:12px;}
+.back-home-btn,.back-auctions-btn{
+  background:var(--accent);
+  color:white;
+  padding:10px 22px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  transition:0.3s;
+  font-family:'Playfair Display';
+}
+.back-home-btn:hover,.back-auctions-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(163,135,90,0.35);
+}
+
+/* =============================
+   MAIN CONTENT
+   ============================= */
+.container{
+  max-width:1200px;
+  margin:30px auto;
+  padding:20px;
+}
+
+.auction-grid{
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:26px;
+  align-items:start;
+}
+
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--soft-border);
+}
+
+.media{
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#E8E2D8,#FAF7F1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:360px;
+}
+
+.media img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:cover;
+  filter:contrast(1.05) saturate(0.85) brightness(0.97);
+  transition:0.35s;
+}
+.media img:hover{
+  filter:contrast(1.12) saturate(0.9);
+  transform:scale(1.02);
+}
+
+.title{
+  font-size:24px;
+  font-weight:700;
+  margin:12px 0;
+}
+
+.meta{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:14px;
+}
+
+.price{
+  font-size:30px;
+  font-weight:800;
+  color:var(--accent);
+  font-family:'Playfair Display';
+}
+
+.timer{
+  background:rgba(163,135,90,0.25);
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:700;
+  display:inline-block;
+  margin-left:8px;
+}
+
+/* =============================
+   BID CONTROLS
+   ============================= */
+.bid-controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:16px;
+}
+
+input[type="number"]{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--soft-border);
+  background:rgba(250,247,241,0.6);
+  color:inherit;
+  width:180px;
+}
+
+button.primary{
+  background:var(--accent);
+  border:0;
+  color:white;
+  padding:12px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  transition:0.3s;
+  font-family:'Playfair Display'
+}
+button.primary:hover{
+  background:var(--brand);
+  box-shadow:0 6px 18px rgba(163,135,90,0.35);
+}
+
+button.danger{
+  background:#A65A4C;
+  border:none;
+  color:white;
+  padding:12px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+button.danger:hover{background:#8E4B3F}
+
+button.success{
+  background:#6A8F62;
+  color:white;
+  padding:12px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+button.success:hover{background:#54744E}
+
+button.ghost{
+  background:transparent;
+  border:1px solid var(--soft-border);
+  padding:12px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  color:#3D3328;
+}
+button.ghost:hover{background:#EDE6D7}
+
+/* =============================
+   BID HISTORY
+   ============================= */
+.history{
+  max-height:340px;
+  overflow:auto;
+  margin-top:16px;
+  border-radius:10px;
+  border:1px solid var(--soft-border);
+  padding:12px;
+  background:#F9F5ED;
+}
+
+.bid-row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px dashed rgba(75,60,41,0.25);
+}
+.bid-row:last-child{border-bottom:0}
+
+/* =============================
+   WINNER POPUP
+   ============================= */
+.winner-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.winner-card{
+  background:var(--card);
+  color:#3D3328;
+  padding:30px;
+  border-radius:14px;
+  max-width:520px;
+  text-align:center;
+  border:1px solid var(--soft-border);
+  box-shadow:0 18px 40px rgba(0,0,0,0.25);
+}
+
+.small-muted{color:var(--muted);font-size:14px;font-style:italic}
+
+/* =============================
+   LOGIN REQUIRED MODAL
+   ============================= */
+.login-required-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10000;
+}
+.login-required-overlay.active{display:flex}
+
+.login-required-card{
+  background:var(--card);
+  padding:34px;
+  border-radius:16px;
+  max-width:420px;
+  text-align:center;
+  border:1px solid var(--soft-border);
+}
+.login-required-card h2{margin-bottom:16px;color:#3D3328}
+.login-required-card p{color:var(--muted);margin-bottom:24px}
+
+.login-required-card button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+  font-family:'Playfair Display';
+}
+
+.login-btn{
+  background:var(--accent);
+  color:white;
+}
+.login-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(163,135,90,0.35);
+}
+
+.guest-btn{
+  background:#EDE6D7;
+  color:#3D3328;
+}
+.guest-btn:hover{
+  background:#D8D0C0;
+}
+
+/* =============================
+   STATUS BADGES
+   ============================= */
+.status-badge{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+  margin-left:10px;
+}
+.status-pending{background:#A3875A;color:white}
+.status-active{background:#6A8F62;color:white}
+.status-ended{background:#6B5C4A;color:white}
+
+/* =============================
+   RESPONSIVE
+   ============================= */
+@media(max-width:980px){
+  .auction-grid{grid-template-columns:1fr;padding:0 12px}
+  .media{height:240px}
+  .history{max-height:240px}
+}
+  </style>
+</head>
+<body>
+
+  
+  <header>
+    <div class="logo">E Global Ore Exchange</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="how_it_works.html">How It Works</a>
+    </nav>
+    <div class="header-actions">
+      <button class="back-auctions-btn" onclick="goToLiveAuctions()">← Live Auctions</button>
+      <button class="back-home-btn" onclick="window.location.href='index.html'">Home</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auction-grid">
+
+      <!-- LEFT: Media + details -->
+      <section class="card">
+        <div class="media" id="mediaArea">
+          <img id="itemImage" src="images/placeholder.png" alt="item image">
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div style="flex:1;">
+            <div class="title" id="auctionTitle">Auction Title</div>
+            <span id="statusBadge" class="status-badge status-pending">PENDING</span>
+            <div class="meta">Seller: <strong id="sellerName">—</strong> · Item #<span id="auctionCode">—</span></div>
+            <div class="small-muted" id="auctionDesc">Description will show here.</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small-muted">Current Bid</div>
+            <div style="margin-top:6px"><span class="price" id="highestBid">₹ 0</span></div>
+            <div class="small-muted" style="margin-top:6px">by <strong id="highestBidder">—</strong></div>
+            <div class="timer" id="countdownTimer" style="margin-top:8px;margin-left:0;">--:--</div>
+          </div>
+        </div>
+
+        <!-- Seller Controls (only visible to seller) -->
+        <div id="sellerControls" style="margin-top:20px;display:none;border-top:1px solid #e2e8f0;padding-top:15px;">
+          <h4 style="margin-bottom:10px;">Seller Controls</h4>
+          <button class="danger" id="endAuctionBtn" style="width:100%;">🛑 End Auction Now</button>
+        </div>
+
+        <!-- Download Bill Button (visible after auction ends) -->
+        <div id="billSection" style="margin-top:20px;display:none;border-top:1px solid #e2e8f0;padding-top:15px;">
+          <h4 style="margin-bottom:10px;">📄 Auction Completed</h4>
+          <button class="success" id="downloadBillBtn" style="width:100%;">📥 Download Bill (PDF)</button>
+          <p class="small-muted" style="margin-top:8px;">Professional invoice with all auction details</p>
+        </div>
+      </section>
+
+      <!-- RIGHT: Bidding controls + history -->
+      <aside>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Place Your Bid</div>
+            <div class="small-muted">Time left: <strong id="timeLeft">00:00</strong></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <input type="number" id="bidAmount" min="1" step="100" placeholder="Enter bid (₹)" />
+            <div class="bid-controls">
+              <button class="primary" id="placeBidBtn">Place Bid</button>
+              <button class="ghost" id="autoBidBtn">Auto-bid (off)</button>
+            </div>
+            <p class="small-muted" style="margin-top:8px">Auction must be active to place bids. Bid must be higher than current highest.</p>
+          </div>
+
+          <div style="margin-top:16px;font-weight:700">Bid History</div>
+          <div class="history" id="history"></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div class="small-muted" id="totalBids">0 bids</div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Login Required Overlay -->
+  <div class="login-required-overlay" id="loginRequiredOverlay">
+    <div class="login-required-card">
+      <h2>🔒 Login Required</h2>
+      <p>You must be logged in to place bids in this auction.</p>
+      <button class="login-btn" onclick="window.location.href='index.html'">Go to Login</button>
+      <button class="guest-btn" onclick="closeLoginOverlay()">Continue as Guest (View Only)</button>
+    </div>
+  </div>
+
+  <footer style="text-align:center;padding:18px 0;color:var(--muted)">
+    © 2025 Global Ore Exchange. All rights reserved.
+  </footer>
+
+ <script>
+(function () {
+  function q(name) {
+    try { return new URL(location.href).searchParams.get(name); } catch (e) { return null; }
+  }
+
+  const AUCTION_ID = q('auction_id');
+  if (!AUCTION_ID) {
+    alert('This page requires an auction_id in the URL.');
+    window.location.href = 'index.html';
+  }
+
+  const userEmail = localStorage.getItem('userEmail');
+  const isLoggedIn = !!userEmail;
+
+  const auctionTitleEl = document.getElementById('auctionTitle');
+  const sellerNameEl = document.getElementById('sellerName');
+  const auctionCodeEl = document.getElementById('auctionCode');
+  const auctionDescEl = document.getElementById('auctionDesc');
+  const itemImageEl = document.getElementById('itemImage');
+  const highestBidEl = document.getElementById('highestBid');
+  const highestBidderEl = document.getElementById('highestBidder');
+  const countdownTimerEl = document.getElementById('countdownTimer');
+  const timeLeftEl = document.getElementById('timeLeft');
+  const bidAmountInput = document.getElementById('bidAmount');
+  const placeBidBtn = document.getElementById('placeBidBtn');
+  const autoBidBtn = document.getElementById('autoBidBtn');
+  const historyEl = document.getElementById('history');
+  const totalBidsEl = document.getElementById('totalBids');
+  const loginRequiredOverlay = document.getElementById('loginRequiredOverlay');
+  const statusBadgeEl = document.getElementById('statusBadge');
+  const sellerControlsEl = document.getElementById('sellerControls');
+  const endAuctionBtn = document.getElementById('endAuctionBtn');
+  const billSectionEl = document.getElementById('billSection');
+  const downloadBillBtn = document.getElementById('downloadBillBtn');
+
+  let cfg = {
+    wsUrl: 'ws://localhost:8080',
+    room: 'auction-' + AUCTION_ID,
+    auctionEndAt: null
+  };
+
+  let auction = {
+    auction_id: AUCTION_ID,
+    title: '',
+    seller: '',
+    description: '',
+    image: 'images/placeholder.png',
+    highest: 0,
+    bidder: '—',
+    history: [],
+    ended: false,
+    endAt: null,
+    status: 'pending'
+  };
+
+  let ws = null;
+  let winnerOverlayShown = false; // Prevent multiple overlays
+
+  function money(n){ return '₹ ' + Number(n).toLocaleString(); }
+  function now(){ return Date.now(); }
+
+  function closeLoginOverlay() {
+    loginRequiredOverlay.classList.remove('active');
+  }
+
+  function goToLiveAuctions() {
+    if (isLoggedIn && localStorage.getItem('userType') === 'buyer') {
+      window.location.href = 'buyer_dashboard.html';
+    } else {
+      window.location.href = 'index.html#live-auctions';
+    }
+  }
+
+  function updateStatusBadge(status) {
+    statusBadgeEl.className = 'status-badge status-' + status;
+    statusBadgeEl.textContent = status.toUpperCase();
+  }
+
+  function render() {
+    auctionTitleEl.textContent = auction.title || 'Auction';
+    sellerNameEl.textContent = auction.seller || '—';
+    auctionCodeEl.textContent = auction.auction_id || '—';
+    auctionDescEl.textContent = auction.description || '';
+    itemImageEl.src = auction.image || 'images/placeholder.png';
+    highestBidEl.textContent = money(auction.highest || 0);
+    highestBidderEl.textContent = auction.bidder || '—';
+    updateStatusBadge(auction.status);
+    
+    // Show seller controls if user is seller and auction is active
+    if (isLoggedIn && userEmail === auction.seller && auction.status === 'active') {
+      sellerControlsEl.style.display = 'block';
+    } else {
+      sellerControlsEl.style.display = 'none';
+    }
+
+    // Show bill section if auction ended and user is winner or seller
+    if (auction.status === 'ended' && isLoggedIn && 
+        (userEmail === auction.bidder || userEmail === auction.seller)) {
+      billSectionEl.style.display = 'block';
+    } else {
+      billSectionEl.style.display = 'none';
+    }
+    
+    historyEl.innerHTML = '';
+    (auction.history || []).slice().reverse().forEach(h => {
+      const row = document.createElement('div');
+      row.className = 'bid-row';
+      row.innerHTML = `<div><strong>${h.who}</strong> • ${new Date(h.ts).toLocaleTimeString()}</div><div><strong>${money(h.amount)}</strong></div>`;
+      historyEl.appendChild(row);
+    });
+    totalBidsEl.textContent = (auction.history || []).length + ' bids';
+  }
+
+  async function loadAuctionFromServer(){
+  if (!AUCTION_ID) return;
+  
+  try {
+    console.log(`🔄 Loading auction ${AUCTION_ID} from server...`);
+    
+    const res = await fetch(`http://127.0.0.1:5000/api/auction/${encodeURIComponent(AUCTION_ID)}`);
+    const j = await res.json();
+    
+    if (!res.ok || j.status !== 'success') {
+      console.warn('❌ Could not load auction:', j);
+      return;
+    }
+    
+    const a = j.auction;
+    
+    // Update auction data
+    auction.auction_id = a.auction_id;
+    auction.title = a.title || auction.title;
+    auction.seller = a.seller_email || auction.seller;
+    auction.description = a.description || auction.description;
+    auction.status = a.status || 'pending';
+    
+    console.log(`📊 Auction status: ${auction.status}`);
+    
+    // Handle status
+    if (auction.status === 'ended') {
+      auction.ended = true;
+      console.log('🏁 Auction has ended');
+    } else {
+      auction.ended = false;
+    }
+    
+    // Image
+    if (a.image_path) {
+      auction.image = `http://127.0.0.1:5000/uploads/${encodeURIComponent(a.image_path)}`;
+    } else {
+      auction.image = 'images/placeholder.png';
+    }
+    
+    // Price
+    auction.highest = Number(a.current_price || a.starting_price || 0);
+    console.log(`💰 Current price: ₹${auction.highest}`);
+    
+    // Bidder
+    if (auction.status === 'ended' && a.winner_email) {
+      auction.bidder = a.winner_email;
+    } else if (a.highest_bidder) {
+      auction.bidder = a.highest_bidder;
+    }
+    
+    // CRITICAL: Set end time for ACTIVE auctions
+    if (a.end_date_ms && auction.status === 'active') {
+      auction.endAt = a.end_date_ms;
+      cfg.auctionEndAt = a.end_date_ms;
+      
+      const now = Date.now();
+      const timeLeft = auction.endAt - now;
+      const minsLeft = Math.floor(timeLeft / 60000);
+      const secsLeft = Math.floor((timeLeft % 60000) / 1000);
+      
+      console.log(`⏱️ Time remaining: ${minsLeft}m ${secsLeft}s`);
+      console.log(`📅 Ends at: ${new Date(auction.endAt).toLocaleTimeString()}`);
+      
+      // Check if already expired
+      if (timeLeft < 0) {
+        console.warn('⚠️ Auction time already expired');
+        auction.ended = true;
+        auction.status = 'ended';
+      }
+      
+    } else if (auction.status === 'pending') {
+      auction.endAt = null;
+      cfg.auctionEndAt = null;
+      console.log('⏸️ Auction PENDING - waiting for seller to start');
+      
+    } else if (auction.status === 'ended') {
+      console.log('🏁 Auction ENDED');
+      if (!winnerOverlayShown && auction.bidder && auction.bidder !== '—') {
+        showWinnerOverlay(auction.bidder);
+      }
+    }
+    
+    render();
+    
+  } catch (e) {
+    console.error('❌ Error loading auction:', e);
+  }
+}
+  function makeEnvelope(room, payload){
+    return {room, from: 'client-'+Math.random().toString(36).slice(2,8), ts: now(), payload};
+  }
+
+  function connectWS(){
+    try {
+      ws = new WebSocket(cfg.wsUrl);
+    } catch (e){
+      console.warn('WS not supported', e);
+      return;
+    }
+    
+    ws.addEventListener('open', () => {
+      console.log('✅ WebSocket connected');
+      ws.send(JSON.stringify(makeEnvelope(cfg.room, {type:'join', auction_id: auction.auction_id})));
+      
+      // Request current state after 500ms
+      setTimeout(() => {
+        ws.send(JSON.stringify(makeEnvelope(cfg.room, {type:'request-state'})));
+      }, 500);
+    });
+    
+    ws.addEventListener('message', e => {
+      try {
+        const env = JSON.parse(e.data);
+        handleEnvelope(env);
+      } catch (err){
+        console.error('WS message parse error:', err);
+      }
+    });
+    
+    ws.addEventListener('close', ()=> { 
+      console.warn('⚠️ WebSocket disconnected');
+      ws = null; 
+    });
+    
+    ws.addEventListener('error', (err)=> { 
+      console.error('❌ WebSocket error:', err);
+      ws = null; 
+    });
+  }
+
+  function handleEnvelope(envelope){
+  if (!envelope || envelope.room !== cfg.room) return;
+  const msg = envelope.payload;
+  if (!msg || !msg.type) return;
+  
+  console.log('📨 WS Message received:', msg.type);
+  
+  if (msg.type === 'state-sync'){
+    console.log('🔄 STATE SYNC received:', msg.state);
+    
+    const s = msg.state || {};
+    
+    // Update bid info
+    if (s.highest !== undefined) {
+      auction.highest = s.highest;
+      console.log(`   💰 Highest bid: ₹${s.highest}`);
+    }
+    
+    if (s.bidder) {
+      auction.bidder = s.bidder;
+      console.log(`   👤 Highest bidder: ${s.bidder}`);
+    }
+    
+    if (s.history) {
+      auction.history = s.history;
+      console.log(`   📜 Bid history: ${s.history.length} bids`);
+    }
+    
+    // CRITICAL: Update status
+    if (s.status) {
+      const oldStatus = auction.status;
+      auction.status = s.status;
+      auction.ended = (s.status === 'ended');
+      
+      console.log(`   📊 Status changed: ${oldStatus} → ${auction.status}`);
+    }
+    
+    // CRITICAL: Update endAt for ACTIVE auctions
+    if (s.endAt && auction.status === 'active') {
+      auction.endAt = s.endAt;
+      cfg.auctionEndAt = s.endAt;
+      
+      const timeLeft = auction.endAt - now();
+      const mins = Math.floor(timeLeft / 60000);
+      const secs = Math.floor((timeLeft % 60000) / 1000);
+      
+      console.log(`   ⏱️ Time remaining: ${mins}m ${secs}s`);
+      console.log(`   📅 Ends at: ${new Date(auction.endAt).toLocaleString()}`);
+    }
+    
+    render();
+    
+  } else if (msg.type === 'bid'){
+    const b = msg.bid;
+    if (!b) return;
+    
+    console.log(`💰 New bid received: ₹${b.amount} by ${b.who}`);
+    
+    if (b.amount > auction.highest){
+      auction.highest = b.amount;
+      auction.bidder = b.who;
+    }
+    auction.history = auction.history || [];
+    auction.history.push(b);
+    render();
+    
+  } else if (msg.type === 'auction-ended'){
+    console.log('🏁 Auction ended event received');
+    
+    if (!auction.ended) {
+      auction.ended = true;
+      auction.status = 'ended';
+      const winner = msg.winner || '—';
+      auction.bidder = winner;
+      render();
+      
+      if (!winnerOverlayShown) {
+        showWinnerOverlay(winner);
+      }
+    }
+  }
+}
+
+
+
+  function sendPayload(payload){
+    const env = makeEnvelope(cfg.room, payload);
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify(env));
+    } else {
+      console.warn('⚠️ Cannot send - WebSocket not connected');
+    }
+  }
+
+  function placeBid(amount){
+  console.log('═══════════════════════════════════════');
+  console.log('🎯 ATTEMPTING TO PLACE BID');
+  console.log('═══════════════════════════════════════');
+  
+  // Check login
+  if (!isLoggedIn) {
+    console.log('❌ User not logged in');
+    loginRequiredOverlay.classList.add('active');
+    return;
+  }
+  console.log(`✅ User logged in: ${userEmail}`);
+  
+  // Check auction status
+  console.log(`📊 Auction status: ${auction.status}`);
+  console.log(`🏁 Auction ended flag: ${auction.ended}`);
+  
+  if (auction.status !== 'active') {
+    console.log(`❌ Auction not active (status: ${auction.status})`);
+    
+    if (auction.status === 'pending') {
+      alert('⏸️ Auction has not started yet!\n\nWait for the seller to start the auction.');
+    } else if (auction.status === 'ended') {
+      alert('🏁 This auction has already ended!');
+    } else {
+      alert(`❌ Cannot bid - auction status is: ${auction.status}`);
+    }
+    return;
+  }
+  console.log('✅ Auction is active');
+  
+  if (auction.ended){ 
+    console.log('❌ Auction ended flag is true');
+    alert('🏁 Auction has ended'); 
+    return; 
+  }
+  
+  // Check time remaining
+  if (auction.endAt) {
+    const timeLeft = auction.endAt - now();
+    console.log(`⏱️ Time left: ${Math.floor(timeLeft/1000)} seconds`);
+    
+    if (timeLeft <= 0) {
+      console.log('❌ Time expired');
+      alert('⏱️ Time has expired! Auction is ending...');
+      auction.ended = true;
+      auction.status = 'ended';
+      render();
+      showWinnerOverlay(auction.bidder || '—');
+      return;
+    }
+  }
+  
+  // Validate bid amount
+  const bid = { 
+    who: userEmail, 
+    amount: Number(amount), 
+    ts: now() 
+  };
+  
+  console.log(`💰 Bid amount: ₹${bid.amount}`);
+  console.log(`💰 Current highest: ₹${auction.highest}`);
+  
+  if (bid.amount <= auction.highest){ 
+    console.log('❌ Bid not higher than current highest');
+    alert(`❌ Bid must be higher than ₹${auction.highest.toLocaleString()}`); 
+    return; 
+  }
+  
+  // Accept bid locally
+  auction.highest = bid.amount;
+  auction.bidder = bid.who;
+  auction.history = auction.history || [];
+  auction.history.push(bid);
+  render();
+  
+  console.log('✅ Bid accepted locally');
+  
+  // Send to WebSocket
+  const payload = {type:'bid', bid};
+  console.log('📤 Sending bid to WebSocket:', payload);
+  sendPayload(payload);
+  
+  console.log('═══════════════════════════════════════');
+  console.log('✅ BID PLACEMENT COMPLETE');
+  console.log('═══════════════════════════════════════');
+}
+
+
+  
+  placeBidBtn.addEventListener('click', () => {
+    if (!isLoggedIn) {
+      loginRequiredOverlay.classList.add('active');
+      return;
+    }
+    
+    if (auction.status !== 'active') {
+      alert('⏸️ Auction must be active to place bids!');
+      return;
+    }
+    
+    const val = Number(bidAmountInput.value);
+    if (!val || val <= 0){ 
+      alert('❌ Enter a valid amount'); 
+      return; 
+    }
+    
+    if (val <= auction.highest){ 
+      alert(`❌ Bid must be higher than ₹${auction.highest.toLocaleString()}`); 
+      return; 
+    }
+    
+    placeBid(val);
+    bidAmountInput.value = '';
+  });
+
+  let autoBid = false;
+  autoBidBtn.addEventListener('click', () => {
+    if (!isLoggedIn) {
+      loginRequiredOverlay.classList.add('active');
+      return;
+    }
+    autoBid = !autoBid;
+    autoBidBtn.textContent = autoBid ? 'Auto-bid (on)' : 'Auto-bid (off)';
+  });
+
+  // End Auction Button (seller only)
+  endAuctionBtn.addEventListener('click', async () => {
+    if (!confirm('Are you sure you want to end this auction now?')) return;
+    
+    try {
+      const res = await fetch('http://127.0.0.1:5000/api/end_auction_manual', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          auction_id: auction.auction_id,
+          seller_email: userEmail
+        })
+      });
+      const data = await res.json();
+      if (data.status === 'success') {
+        alert('✅ Auction ended successfully!');
+        sendPayload({type:'end-now'});
+        auction.ended = true;
+        auction.status = 'ended';
+        render();
+        showWinnerOverlay(auction.bidder || '—');
+      } else {
+        alert('❌ ' + data.message);
+      }
+    } catch (err) {
+      console.error('End auction error:', err);
+      alert('❌ Failed to end auction');
+    }
+  });
+
+  // Download Bill Button
+  downloadBillBtn.addEventListener('click', async () => {
+    try {
+      window.open(`http://127.0.0.1:5000/api/generate_bill/${auction.auction_id}?email=${encodeURIComponent(userEmail)}`, '_blank');
+    } catch (err) {
+      console.error('Download bill error:', err);
+      alert('❌ Failed to download bill');
+    }
+  });
+
+  function updateTimer(){
+    // If auction is ended
+    if (auction.status === 'ended' || auction.ended) {
+      timeLeftEl.textContent = '00:00';
+      countdownTimerEl.textContent = 'Ended';
+      countdownTimerEl.style.background = '#64748b';
+      countdownTimerEl.style.color = 'white';
+      return;
+    }
+    
+    // If auction is pending
+    if (auction.status === 'pending' || !auction.endAt) {
+      timeLeftEl.textContent = 'Not Started';
+      countdownTimerEl.textContent = 'Waiting...';
+      countdownTimerEl.style.background = '#0ea5a32b';
+      countdownTimerEl.style.color = '#0b1220';
+      return;
+    }
+    
+    // Calculate time remaining for ACTIVE auctions
+    const left = auction.endAt - now();
+    
+    // If time expired
+    if (left <= 0){
+      timeLeftEl.textContent = '00:00';
+      countdownTimerEl.textContent = 'Time Up!';
+      countdownTimerEl.style.background = '#ef4444';
+      countdownTimerEl.style.color = 'white';
+      
+      // Mark as ended and show winner (only once)
+      if (!auction.ended && !winnerOverlayShown){
+        auction.ended = true;
+        auction.status = 'ended';
+        showWinnerOverlay(auction.bidder || '—');
+      }
+      return;
+    }
+    
+    // Show remaining time
+    const mins = Math.floor(left / 60000);
+    const secs = Math.floor((left % 60000) / 1000);
+    const timeStr = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+    
+    timeLeftEl.textContent = timeStr;
+    countdownTimerEl.textContent = timeStr + ' left';
+    
+    // Warning when less than 1 minute
+    if (left < 60000) {
+      countdownTimerEl.style.background = '#ef4444';
+      countdownTimerEl.style.color = 'white';
+    } else {
+      countdownTimerEl.style.background = '#0ea5a32b';
+      countdownTimerEl.style.color = '#0b1220';
+    }
+  }
+  
+  setInterval(updateTimer, 500);
+
+  async function showWinnerOverlay(winner){
+    // Prevent showing multiple times
+    if (winnerOverlayShown) return;
+    winnerOverlayShown = true;
+    
+    console.log('🏆 Showing winner overlay:', winner);
+    
+    // Save winner to database
+    try {
+      await fetch('http://127.0.0.1:5000/api/end_auction', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          auction_id: auction.auction_id,
+          winner_email: winner,
+          winning_bid: auction.highest
+        })
+      });
+    } catch (err) {
+      console.error('Error saving winner:', err);
+    }
+
+    if (document.getElementById('winnerOverlay')) return;
+    
+    const overlay = document.createElement('div');
+    overlay.id = 'winnerOverlay';
+    overlay.className = 'winner-overlay';
+    overlay.innerHTML = `<div class="winner-card">
+      <h2>🏆 Auction Ended</h2>
+      <p style="font-size:18px">Winner: <strong>${winner}</strong></p>
+      <p style="font-size:24px;font-weight:800;color:#00b4d8;margin:16px 0;">Final Bid: ${money(auction.highest)}</p>
+      ${isLoggedIn && (userEmail === winner || userEmail === auction.seller) ? 
+        `<button class="success" style="width:100%;padding:14px;margin-top:10px;" onclick="window.open('http://127.0.0.1:5000/api/generate_bill/${auction.auction_id}?email=${encodeURIComponent(userEmail)}', '_blank')">📥 Download Bill</button>` : ''}
+      <div style="margin-top:16px">
+        <button class="primary" style="width:100%;padding:14px;" onclick="window.location.href='buyer_dashboard.html'">View All Auctions</button>
+      </div>
+    </div>`;
+    document.body.appendChild(overlay);
+    
+    // Update page
+    auction.status = 'ended';
+    render();
+  }
+
+  (async function init(){
+    console.log('🚀 Initializing auction page...');
+    await loadAuctionFromServer();
+    render();
+    connectWS();
+    
+    // Periodic refresh every 10 seconds
+    setInterval(async () => {
+      if (!auction.ended && auction.status !== 'ended') {
+        await loadAuctionFromServer();
+      }
+    }, 10000);
+  })();
+
+})();
+</script>
+</body>
+</html>
